@@ -1,5 +1,5 @@
 {
-  "_comment": "kansas-modem-unlock configuration. All paths optional; tool falls back to PATH lookups and prompts.",
+  "_comment": "tclk33-modem-unlock configuration. All paths optional; tool falls back to PATH lookups and prompts.",
   "adb_path": "",
   "fastboot_path": "",
   "backup_root": "backups",
@@ -16,9 +16,9 @@
     "_comment": "Local APKs the tool may adb-install for you (your own copies).",
     "ksu_manager": ""
   },
-  "device_profile": "kansas",
+  "device_profile": "tclk33",
   "firmware_files": {
-    "_comment": "User-supplied image paths for the kansas flash plan. Nothing is bundled; hashes are recorded on first use and pinned after.",
+    "_comment": "User-supplied image paths for the selected device flash plan. Nothing is bundled; hashes are recorded on first use and pinned after.",
     "system_gsi": "",
     "vbmeta_a": "",
     "vbmeta_b": "",

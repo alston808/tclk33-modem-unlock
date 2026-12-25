@@ -216,8 +216,8 @@ def step_build(args, cfg):
                 stock=stock, patches=args.patches, out=str(out),
                 experimental=True))
         else:
-            say("build-testing the shipped kansas table against your stock "
-                "(expect REFUSE on non-kansas firmware)...")
+            say("build-testing the shipped device table against your stock "
+                "(expect REFUSE on non-matching firmware)...")
             rc = U.cmd_build(argparse.Namespace(stock=stock, out=str(out)))
     except U.Refuse as e:
         raise Blocked(f"build refused: {e}")

@@ -1,10 +1,38 @@
-# kansas-modem-unlock
+# tclk33-modem-unlock
 
 Plug-in device framework (flash → root → carrier unlock) with interactive
-guidance. Ships with **one verified device** (below); other devices plug in
-as data files only after hardware-proven verification (see
-`devices/README.md`). Nothing here works on a device it wasn't proven on —
-refusal is a feature.
+guidance. Device profiles plug in as data files only after hardware-proven
+verification (see `devices/README.md`). Nothing here works on a device it
+wasn't proven on — refusal is a feature.
+
+## ⚠️ Current state — what's missing (phone not on hand)
+
+This repo is now pointed at the **TCL K33 5G (T513V)** (`tclk33` profile,
+`devices/tclk33.json`), but the physical phone is **not on hand** and **no
+hardware-proven work has been done against it yet**. Specifically missing:
+
+- **Physical device** — no unit attached for `unlock.py status` fingerprint
+  checks, no `gsm.version.baseband` value captured, no `ro.product.model`
+  confirmation.
+- **Stock `md1img`** — `devices/tclk33.json` has `stock_md1img {size: 0,
+  sha256: ""}` as placeholders. You must pull the factory `md1img_a` from the
+  device, record its size + sha256 in the profile, and integrity-check it
+  before any build/flash.
+- **Proven patch table** — `modem_unlock.patches` is empty. MT6835 offsets
+  are build-specific; the kansas (Moto G 5G 2025) table does **not** apply to
+  TCL K33 5G. You must reverse-engineer the TCL modem build, produce
+  old-byte/new-byte entries, and validate them with the experimental
+  `--patches TABLE.json` flow before anything can be flashed.
+- **Root path** — `root.method` is `untested`; no manager package, no
+  `init_boot` patch recipe, no `su → uid 0` confirmation for this device.
+- **flash_plan** — empty; GSI/vbmeta/init_boot work is out of scope until
+  the modem flow is proven on real hardware.
+
+Until these are filled in with receipts (before/after SIM state, remain
+counter intact, zero modem exceptions, revert tested), `tclk33` stays
+`untested-draft`: `wizard.py` and `unlock.py flash` refuse to touch the
+device. Use `status`/`audit` and the experimental custom-table flow only.
+
 
 ## The 5-minute path
 
@@ -134,6 +162,7 @@ tool verifies what you point it at and refuses the rest.
 | Profile | Status | Notes |
 |---|---|---|
 | `kansas` — Moto G 5G (2025) XT2513V, MT6835 P247.01.339R | verified-live | SIM NETWORK_LOCKED→LOADED proven, remain 5, EE 0, revert tested |
+| `tclk33` — TCL K33 5G T513V, MT6835 | untested-draft | No proven patch table yet; experimental --patches flow only |
 
 Adding one: `devices/README.md` (schema + 6-item hardware-proof checklist).
 Untested drafts run audit/status only — flashing refuses.
@@ -154,6 +183,15 @@ zero modem exceptions, fully reversible). No personal data in this repo:
 patch offsets/bytes are identical on every unit of the build; no IMEI,
 serial, key, certificate, QR, ICCID, IMSI, or matching ID anywhere
 (verified by audit before release).
+
+### TCL K33 5G (T513V) — `tclk33` profile (untested-draft)
+
+- Phone: TCL K33 5G **T513V** (`tclk33`, Verizon / TracFone prepaid)
+- Chipset: MediaTek Dimensity 6300 (MT6835, HW code 0x1209)
+- HW Version: 0xcb00, HW Subcode: 0x8a00, SW Version: 0x0
+- Stock md1img: TBD — obtain the factory md1img for this build, record size+sha256 in `devices/tclk33.json`
+
+**No proven patch table exists for this build.** MT6835 offsets are build-specific; the kansas table does not apply. Use the experimental `--patches TABLE.json` flow with your own RE-proven offsets once you have them (see `devices/README.md` checklist).
 
 ## What this is NOT (read before anything)
 

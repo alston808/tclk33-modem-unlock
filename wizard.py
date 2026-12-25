@@ -7,7 +7,7 @@ state.json; --dry-run walks the whole flow making zero device writes.
 
 Device support comes from devices/*.json (schema v1, see devices/README.md).
 Only profiles with status verified-live may flash; anything else is
-audit/status only. The kansas profile is currently the only verified one.
+audit/status only.
 
 The modem-unlock phase reuses unlock.py (drift-guarded: profile fingerprint
 must equal unlock.py's constants or the phase refuses).
@@ -403,9 +403,9 @@ def detect(ux, profs, cfg):
     if not devs and not ux.dry:
         ux.abort("no adb device (cable? RSA prompt accepted? try setup phase)")
     one = " ".join(devs)
-    model = ux.getprop("ro.product.model") if not ux.dry else "kansas"
+    model = ux.getprop("ro.product.model") if not ux.dry else ""
     bb = ux.getprop("gsm.version.baseband") if not ux.dry else ""
-    sku = ux.getprop("ro.boot.hardware.sku") if not ux.dry else "XT2513V"
+    sku = ux.getprop("ro.boot.hardware.sku") if not ux.dry else ""
     for pid, p in profs.items():
         bb_ok = (not p.get("baseband_substr") or p["baseband_substr"] in bb
                  or ux.dry)

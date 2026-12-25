@@ -1,10 +1,11 @@
 #!/usr/bin/env python3
-"""kansas-modem-unlock — SIM-lock patch tool, Moto G 5G (2025) XT2513V.
+"""tclk33-modem-unlock — SIM-lock patch tool, plug-in device framework.
 
-Scope (read README.md first): this exact model + modem build ONLY. Every
-gate below refuses anything else. Nothing here writes identity (no IMEI,
-no NCK, no attempt counters); it patches the lock *evaluation* and re-signs
-the image with the CERT2 hash-override flow the unlocked bootloader accepts.
+Scope (read README.md first): each device profile serves exactly one model
++ modem build. Every gate below refuses anything else. Nothing here writes
+identity (no IMEI, no NCK, no attempt counters); it patches the lock
+*evaluation* and re-signs the image with the CERT2 hash-override flow the
+unlocked bootloader accepts.
 
 Prerequisites the tool CANNOT do for you (it checks, guides, stops):
   1. Bootloader already unlocked (per-device LK process + owner key ceremony).

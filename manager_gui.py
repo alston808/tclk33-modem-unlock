@@ -214,7 +214,8 @@ class GuiUx:
 class App(tk.Tk):
     def __init__(self):
         super().__init__()
-        self.title("kansas-modem-unlock — plug and go")
+        self.title("tclk33-modem-unlock — plug and go")
+        self.active_profile = (self.cfg.get("device_profile") or "").strip() or None
         self.geometry("980x680")
         self.cfg = lean_config()
         self.adb = tool_bin("adb")
@@ -484,7 +485,7 @@ class App(tk.Tk):
         for p in Path("devices").glob("*.json"):
             d = _j.loads(p.read_text())
             profs[d["id"]] = d
-        prof = profs.get("kansas")
+        prof = profs.get(self.active_profile) or next(iter(profs.values()), None)
         if self.simulate.get():
             self.log("SIMULATE on: streaming wizard --dry-run instead")
             r = subprocess.run(
@@ -508,7 +509,8 @@ class App(tk.Tk):
     def _do_root(self):
         import root_mod
         import json as _j
-        prof = _j.loads(Path("devices/kansas.json").read_text())
+        prof_id = self.active_profile or next(iter(_j.loads(p.read_text())["id"] for p in Path("devices").glob("*.json")), None)
+        prof = _j.loads(Path(f"devices/{prof_id}.json").read_text()) if prof_id else None
         root_mod.run_root_phase(self.ux, prof, dict(self.ux.cfg))
 
     def _tab_unlock(self, nb):

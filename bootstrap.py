@@ -48,7 +48,7 @@ def vendor_ready():
 
 
 def _fetch(url, dst, expected_sha=None):
-    req = urllib.request.Request(url, headers={"User-Agent": "kansas-modem-unlock-bootstrap"})
+    req = urllib.request.Request(url, headers={"User-Agent": "tclk33-modem-unlock-bootstrap"})
     with urllib.request.urlopen(req, timeout=120) as r, open(dst, "wb") as f:
         total = int(r.headers.get("Content-Length") or 0)
         got, h = 0, hashlib.sha256()

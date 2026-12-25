@@ -232,7 +232,7 @@ def main():
     ap.add_argument("--work", default="work-setup")
     ap.add_argument("--profile", default="")
     args = ap.parse_args()
-    say("kansas-modem-unlock auto-setup (this tool never flashes)")
+    say("tclk33-modem-unlock auto-setup (this tool never flashes)")
     step_env(args)
     prof, ux = step_device(args)
     cfg = step_config(args, prof)

@@ -1,0 +1,47 @@
+{
+  "schema": 1,
+  "id": "tclk33",
+  "label": "TCL K33 5G T513V — MT6835, build TBD",
+  "status": "untested-draft",
+  "models": ["TCL K33 5G", "K33 5G", "T513V"],
+  "skus": ["T513V"],
+  "baseband_substr": "",
+  "baseband_alt": [],
+  "securestate": "flashing_unlocked",
+  "stock_md1img": {
+    "size": 0,
+    "sha256": ""
+  },
+  "_comment": "stock_md1img size/sha256 are TBD — fill in from the actual factory md1img for this build before any build/flash. Offsets below are empty: no proven patch table exists for TCL K33 5G yet. Do not fabricate offsets — that bricks modems. Use the experimental --patches flow with your own RE-proven table once you have one.",
+
+  "never_flash": ["preloader", "gpt", "pgpt", "lk", "efuse", "efuseBackup",
+    "seccfg", "nvram", "nvdata", "protect1", "protect2", "md1img_b"],
+
+  "flash_plan": [],
+
+  "root": {
+    "method": "untested",
+    "manager_package": "",
+    "manager_package_alt": [],
+    "stock_partition": "init_boot",
+    "su_probe": "su -c id",
+    "su_ok_marker": "uid=0",
+    "notes": [
+      "Root method unproven for TCL K33 5G. Determine per-device root path before using this profile.",
+      "No flash_plan defined: GSI/vbmeta work is out of scope until the modem flow is proven."
+    ]
+  },
+
+  "modem_unlock": {
+    "_comment": "No patch bytes for this build yet. Populate from your own RE-proven table (--patches TABLE.json) under --experimental. The kansas patches.py table does NOT apply — MT6835 offsets are build-specific.",
+    "slot": "md1img_a",
+    "patches": []
+  },
+
+  "verify": {
+    "remain_must_stay": "5",
+    "ee_must_stay": "0",
+    "sim_state_unlocked": "LOADED",
+    "sim_state_locked": "NETWORK_LOCKED"
+  }
+}
